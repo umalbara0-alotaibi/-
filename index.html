@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر تركيب الخلية الجلفانية التفاعلي | أ. منيره العتيبي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f8fbff;
+      --card-bg: #ffffff;
+      --navy: #1b4965;
+      --navy-light: #2c6e91;
+      --sky-soft: #e0f2fe;
+      --sky-border: #bae6fd;
+      --gold: #f59e0b;
+      --gold-soft: #fef3c7;
+      --success: #0d9488;
+      --success-soft: #ccfbf1;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(27, 73, 101, 0.08);
+      border: 1px solid var(--sky-border);
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .header-title h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .header-title p {
+      font-size: 0.92rem;
+      color: #e0f2fe;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-reset {
+      background: #ffffff;
+      color: var(--navy);
+    }
+
+    .btn-reset:hover {
+      background: var(--sky-soft);
+    }
+
+    .btn-quiz {
+      background: var(--gold);
+      color: #1e293b;
+      display: none;
+      animation: pulseBtn 1.6s infinite;
+    }
+
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .feedback-bar {
+      padding: 12px 24px;
+      background: var(--sky-soft);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-align: center;
+      border-bottom: 1px solid var(--sky-border);
+      transition: all 0.3s ease;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feedback-bar.error {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .feedback-bar.success {
+      background: var(--success-soft);
+      color: #065f46;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 20px;
+      padding: 20px 24px;
+    }
+
+    @media (max-width: 880px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .panel-hint {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* شبكة القطع الثمانية */
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .part-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: grab;
+      transition: all 0.2s ease;
+      position: relative;
+      text-align: center;
+    }
+
+    .part-card:hover:not(.placed) {
+      border-color: var(--navy-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(27, 73, 101, 0.1);
+    }
+
+    .part-card.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft
